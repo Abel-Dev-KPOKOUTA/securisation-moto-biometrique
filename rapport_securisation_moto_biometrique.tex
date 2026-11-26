@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encodage et typographie ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+
+% --- Mise en page ---
+\usepackage[a4paper,top=22mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+% --- Couleurs, tableaux, figures et liens ---
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+% --- Palette sobre académique ---
+\definecolor{primary}{RGB}{30, 58, 95}      % Bleu marine
+\definecolor{accent}{RGB}{29, 78, 216}      % Bleu vif contrôlé
+\definecolor{tealacc}{RGB}{15, 118, 110}    % Sarcelle technique
+\definecolor{softbg}{RGB}{241, 245, 249}    % Gris-bleu clair
+\definecolor{muted}{RGB}{71, 85, 105}       % Gris ardoise
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=accent,
+  citecolor=primary,
+  pdftitle={Système de sécurisation des motos par démarrage biométrique},
+  pdfauthor={KPOKOUTA Kocou Abel}
+}
+
+% --- Localisation française native ---
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\refname}{Références}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=primary},
+  textfont={it,color=muted},
+  skip=6pt
+}
+
+% --- En-têtes et pieds de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily Projet de Génie Logiciel — ENSGMM 2}
+\fancyhead[R]{\small\color{muted}\sffamily Sécurisation des motos par démarrage biométrique}
+\fancyfoot[L]{\small\color{muted}\sffamily UNSTIM Abomey — 2026--2027}
+\fancyfoot[R]{\small\color{primary}\bfseries\sffamily Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% --- Macro encadré de synthèse ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}\sffamily #1 :}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+% --- Style des sections ---
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-18pt plus -4pt minus -2pt}{8pt plus 2pt}%
+  {\Large\bfseries\sffamily\color{primary}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-12pt plus -3pt minus -2pt}{5pt plus 1pt}%
+  {\large\bfseries\sffamily\color{accent}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-8pt plus -2pt minus -1pt}{3pt plus 1pt}%
+  {\normalsize\bfseries\sffamily\color{tealacc}}}
+\makeatother
+
+\begin{document}
+
+% =========================================================================
+% PAGE DE GARDE
+% =========================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \begin{minipage}[c]{0.19\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{logo_unstim.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.58\linewidth}
+    \centering
+    {\sffamily\footnotesize\bfseries\color{muted} RÉPUBLIQUE DU BÉNIN}\\[2pt]
+    {\sffamily\scriptsize\color{muted} Ministère de l'Enseignement Supérieur et de la Recherche Scientifique}\\[5pt]
+    {\sffamily\small\bfseries\color{primary} UNIVERSITÉ NATIONALE DES SCIENCES, TECHNOLOGIES,\\INGÉNIERIE ET MATHÉMATIQUES (UNSTIM) D'ABOMEY}\\[5pt]
+    {\sffamily\footnotesize\bfseries\color{tealacc} École Nationale Supérieure de Génie Mathématique\\et Modélisation (ENSGMM)}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.19\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{logo_ensgmm.png}
+  \end{minipage}\\[10pt]
+  \rule{\linewidth}{1.2pt}
+
+  \vspace{1.6cm}
+  {\sffamily\small\bfseries\color{accent} PROJET DE GÉNIE LOGICIEL}\\[0.5cm]
+
+  \colorbox{primary}{%
+    \parbox{0.94\linewidth}{%
+      \centering\vspace{14pt}
+      {\sffamily\LARGE\bfseries\color{white} Conception et modélisation d'un système de sécurisation des motos par démarrage biométrique}\\[8pt]
+      {\sffamily\normalsize\color{softbg} Analyse complète, étude de faisabilité et modélisation UML 2}
+      \vspace{14pt}
+    }%
+  }
+
+  \vspace{1.4cm}
+  \begin{tabularx}{0.88\linewidth}{>{\bfseries\sffamily\color{primary}}l X}
+    \toprule
+    Réalisé par & KPOKOUTA Kocou Abel \\
+    \midrule
+    Classe / Niveau & ENSGMM 2 \\
+    \midrule
+    Unité d'enseignement & Génie Logiciel \\
+    \midrule
+    Enseignant & M. CAPO CHICHI Gilbert Médard Coffi \\
+    \midrule
+    Année académique & 2026--2027 \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{1.4cm}
+  \colorbox{softbg}{%
+    \parbox{0.92\linewidth}{%
+      \vspace{6pt}
+      \sffamily\small
+      \textbf{\color{primary} Accès interactif aux diagrammes UML (Lucidchart — lecture et commentaires) :}\\[4pt]
+      $\bullet$ \href{https://lucid.app/lucidchart/f55f80df-cee0-4064-b098-a8996afc67cf/edit?viewport_loc=-1381\%2C-707\%2C5120\%2C2208\%2Cp1\&invitationId=inv_dcead334-cee3-4d9a-b21a-e75304795e70}{Diagramme de cas d'utilisation} \quad|\quad \href{https://lucid.app/lucidchart/f55f80df-cee0-4064-b098-a8996afc67cf/edit?viewport_loc=-1282\%2C-626\%2C3840\%2C1656\%2Cl7.PuUgMo2rZ\&invitationId=inv_dcead334-cee3-4d9a-b21a-e75304795e70}{Diagramme de classes}\\
+      $\bullet$ \href{https://lucid.app/lucidchart/17205204-f60a-4935-ad47-bc5a67fd6ecd/edit?viewport_loc=-1375\%2C7\%2C4614\%2C1990\%2Cp2\&invitationId=inv_99ef4204-178d-41ca-8cf0-84ed582f846d}{Diagramme d'activités} \quad|\quad \href{https://lucid.app/lucidchart/17205204-f60a-4935-ad47-bc5a67fd6ecd/edit?viewport_loc=-801\%2C-160\%2C4496\%2C1939\%2CtJ\string~PdZNHmcjz\&invitationId=inv_99ef4204-178d-41ca-8cf0-84ed582f846d}{Diagramme de séquence}\\
+      $\bullet$ \href{https://lucid.app/lucidchart/2909d17b-942d-4ae4-8ea2-35d7306a2e1d/edit?viewport_loc=-193\%2C368\%2C2140\%2C923\%2Cp1\&invitationId=inv_fc1b0cb6-9e47-42b1-a5e6-b5aacf44f800}{Diagramme de composants}
+      \vspace{6pt}
+    }%
+  }
+
+  \vfill
+  {\sffamily\footnotesize\color{muted} }
+\end{titlepage}
+
+% =========================================================================
+% TABLE DES MATIERES
+% =========================================================================
+\newpage
+\tableofcontents
+\vspace{1cm}
+
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+
+Dans le milieu universitaire comme en zone urbaine, la moto constitue le principal moyen de déplacement quotidien des étudiants. Toutefois, la recrudescence des vols de deux-roues met en évidence les limites des dispositifs de protection classiques : les clés mécaniques peuvent être dupliquées ou forcées, et les cadenas traditionnels sont régulièrement sectionnés en quelques secondes.
+
+C'est dans ce contexte que la présidente des étudiants a lancé un appel à projet visant la mise en place d'un \textbf{système de sécurisation des motos via un démarrage biométrique}. L'objectif central est de conditionner l'activation du circuit d'allumage à l'identification fiable du propriétaire ou d'une personne expressément autorisée, tout en intégrant des mécanismes de résilience (mode secours) et de dissuasion (alerte antivol).
+
+Suivant une démarche rigoureuse de Génie Logiciel, ce rapport s'articule autour de quatre étapes progressives :
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item le \textbf{dégagement des mots-clés et la formulation du thème} afin de délimiter le périmètre exact du projet ;
+  \item l'\textbf{analyse et l'identification des besoins} fonctionnels, non fonctionnels et des règles de gestion ;
+  \item l'\textbf{étude de faisabilité} technique, économique, opérationnelle et l'analyse des risques ;
+  \item le \textbf{développement conceptuel et la modélisation UML 2} complète du système à travers cinq diagrammes cohérents (cas d'utilisation, classes, activités, séquence et composants).
+\end{enumerate}
+
+% =========================================================================
+% ETAPE 1
+% =========================================================================
+\newpage
+\section{Étape 1 : Dégagement des mots-clés et formulation du thème}
+
+\subsection{Extraction et analyse des mots-clés}
+
+L'analyse de l'appel lancé par la présidente des étudiants permet de dégager sept mots-clés structurants. Chacun oriente directement les choix fonctionnels et architecturaux du futur dispositif.
+
+\begin{table}[H]
+\centering
+\caption{Analyse sémantique et portée technique des mots-clés du projet}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{primary}}l X X}
+\toprule
+Mot-clé & Signification dans le contexte & Implication pour la conception \\
+\midrule
+Sécurisation & Protection active contre le vol et l'usage non autorisé d'un véhicule. & Verrouillage logique de l'allumage, journalisation et alerte antivol après échecs répétés. \\
+\addlinespace
+Moto & Véhicule deux-roues alimenté par une batterie 12~V et exposé aux intempéries. & Dispositif compact, étanche, résistant aux vibrations et à très faible consommation en veille. \\
+\addlinespace
+Démarrage biométrique & Autorisation de mise en marche conditionnée par une caractéristique biologique unique. & Couplage d'un capteur d'empreintes digitales à un relais commandant le circuit d'allumage. \\
+\addlinespace
+Identification / Authentification & Vérification de l'identité d'un individu par comparaison à un gabarit enregistré. & Stockage local chiffré des gabarits numériques (sans image brute) et temps de vérification $< 1{,}5$~s. \\
+\addlinespace
+Propriétaire & Détenteur légitime de la moto disposant des privilèges d'administration. & Enrôlement/révocation d'empreintes, consultation de l'historique, gestion du PIN de secours. \\
+\addlinespace
+Personne autorisée & Tiers de confiance (proche, camarade) autorisé temporairement ou durablement à conduire. & Gestion multi-utilisateurs avec droits restreints au seul démarrage du véhicule. \\
+\addlinespace
+Dispositif embarqué & Système autonome intégré physiquement à la moto. & Fonctionnement hors ligne garanti (microcontrôleur + mémoire Flash/EEPROM locale). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Formulation et justification du thème}
+
+En combinant les enjeux de sécurité étudiante, la contrainte matérielle du deux-roues et l'approche d'ingénierie logicielle, le thème retenu est formulé ainsi :
+
+\takeaway{Thème retenu}{\emph{« Conception et modélisation d'un système embarqué de sécurisation des motos par contrôle de démarrage biométrique »}}
+
+Cette formulation précise trois dimensions essentielles :
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{le domaine d'intervention} : la sécurisation antivol des motos par contrôle du circuit de démarrage ;
+  \item \textbf{le mécanisme technologique} : l'authentification biométrique (empreinte digitale), complétée par un mode secours par code PIN ;
+  \item \textbf{la nature du livrable} : un système embarqué modélisé de bout en bout selon le standard UML~2.
+\end{itemize}
+
+% =========================================================================
+% ETAPE 2
+% =========================================================================
+\section{Étape 2 : Analyse et identification des besoins}
+
+\subsection{Identification des acteurs du système}
+
+Le système interagit avec deux catégories d'acteurs clairement distinguées :
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Acteurs humains (principaux)} :
+    \begin{itemize}
+      \setlength{\itemsep}{1pt}
+      \item \textbf{Utilisateur autorisé} : toute personne dont l'empreinte a été enregistrée par le propriétaire ; elle peut uniquement s'authentifier pour démarrer la moto.
+      \item \textbf{Propriétaire} : hérite des droits de l'utilisateur autorisé et dispose des fonctions d'administration (enrôlement, révocation, consultation de l'historique, désactivation de l'alerte, gestion du code PIN de secours).
+    \end{itemize}
+  \item \textbf{Acteurs matériels externes (secondaires, stéréotype \texttt{«système»})} :
+    \begin{itemize}
+      \setlength{\itemsep}{1pt}
+      \item \textbf{Capteur biométrique} : assure la capture et l'extraction du gabarit numérique de l'empreinte.
+      \item \textbf{Relais d'allumage} : ferme ou maintient ouvert le circuit électrique de démarrage de la moto.
+      \item \textbf{Module d'alerte (Alarme / GSM)} : déclenche la sirène locale et transmet un SMS d'alerte en cas de tentative d'intrusion.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Besoins fonctionnels}
+
+\begin{table}[H]
+\centering
+\caption{Spécification des besoins fonctionnels du système}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{primary}}l >{\bfseries}l X}
+\toprule
+Code & Fonctionnalité & Description détaillée \\
+\midrule
+BF-01 & Authentification biométrique & Capturer l'empreinte digitale au contact du capteur et vérifier sa correspondance avec les gabarits enregistrés. \\
+\addlinespace
+BF-02 & Contrôle du démarrage & Activer le relais d'allumage uniquement après une authentification réussie ; maintenir le circuit bloqué dans le cas contraire. \\
+\addlinespace
+BF-03 & Enrôlement d'empreintes & Permettre au propriétaire, après authentification, d'enregistrer une ou plusieurs empreintes pour lui-même ou un tiers autorisé. \\
+\addlinespace
+BF-04 & Révocation d'accès & Permettre au propriétaire de supprimer à tout moment l'accès d'un utilisateur autorisé et ses empreintes associées. \\
+\addlinespace
+BF-05 & Mode secours (code PIN) & Offrir une authentification alternative par code PIN en cas de défaillance du capteur, de doigt humide ou blessé. \\
+\addlinespace
+BF-06 & Détection d'intrusion et alerte & Compter les échecs consécutifs ; au bout de 3 échecs, maintenir le verrouillage, déclencher l'alarme sonore et envoyer un SMS d'alerte. \\
+\addlinespace
+BF-07 & Désactivation de l'alerte & Permettre au propriétaire de couper l'alarme antivol et de réinitialiser l'état du système. \\
+\addlinespace
+BF-08 & Journalisation et historique & Enregistrer chaque tentative d'accès (date, heure, méthode, résultat, utilisateur éventuel) et permettre au propriétaire de consulter l'historique. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Besoins non fonctionnels}
+
+\begin{table}[H]
+\centering
+\caption{Exigences non fonctionnelles et contraintes de qualité}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{tealacc}}l >{\bfseries}l X}
+\toprule
+Code & Critère & Exigence attendue \\
+\midrule
+BNF-01 & Sécurité des données & Les empreintes sont stockées exclusivement sous forme de gabarits numériques chiffrés (\texttt{byte[]}), jamais en images brutes ; le code PIN est haché. \\
+\addlinespace
+BNF-02 & Performance / Latence & Le cycle complet capture + comparaison + commande du relais doit s'exécuter en moins de $1{,}5$~seconde. \\
+\addlinespace
+BNF-03 & Autonomie énergétique & Consommation minimale en mode veille afin de ne pas décharger la batterie 12~V de la moto lors d'un stationnement prolongé. \\
+\addlinespace
+BNF-04 & Robustesse environnementale & Boîtier et capteur protégés contre la poussière, la pluie et les vibrations liées à la conduite (protection type IP65 visée). \\
+\addlinespace
+BNF-05 & Disponibilité / Résilience & Fonctionnement 100~\% autonome hors connexion réseau pour le démarrage ; basculement fluide vers le code PIN de secours. \\
+\addlinespace
+BNF-06 & Modularité logicielle & Découplage strict entre logique d'authentification et pilotes matériels pour faciliter la maintenance et l'évolution des composants. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Règles de gestion}
+
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{RG-01 (Privilèges d'administration)} : Seul le propriétaire authentifié peut enrôler un nouvel utilisateur, révoquer un accès ou consulter l'historique.
+  \item \textbf{RG-02 (Seuil d'alerte antivol)} : Tout enchaînement de 3 échecs consécutifs d'authentification déclenche automatiquement le verrouillage renforcé et le module d'alerte.
+  \item \textbf{RG-03 (Réinitialisation du compteur)} : Toute authentification réussie remet immédiatement le compteur d'échecs consécutifs à zéro.
+  \item \textbf{RG-04 (Traçabilité exhaustive)} : Chaque tentative est enregistrée dans le journal d'accès, y compris lorsqu'aucun utilisateur connu n'est identifié (tentative anonyme/intrus).
+  \item \textbf{RG-05 (Suppression en cascade)} : La révocation définitive d'un utilisateur entraîne la suppression immédiate de l'ensemble de ses gabarits biométriques associés.
+\end{itemize}
+
+% =========================================================================
+% ETAPE 3
+% =========================================================================
+\section{Étape 3 : Étude de faisabilité}
+
+\subsection{Faisabilité technique}
+
+La solution repose sur une architecture embarquée mature, largement éprouvée et accessible en contexte universitaire :
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Unité de traitement} : un microcontrôleur embarqué (de type \emph{ESP32} ou \emph{STM32}) offrant des interfaces UART/SPI/GPIO, une mémoire Flash sécurisée et des modes basse consommation (\emph{deep sleep}).
+  \item \textbf{Capteur biométrique} : un module optique ou capacitif (tel que \emph{R307} ou \emph{AS608}) réalisant l'acquisition et l'extraction de minuties en moins d'une seconde via liaison série UART.
+  \item \textbf{Commande moteur} : un module relais 12~V inséré en série sur le circuit d'allumage/CDI (contact normalement ouvert, empêchant tout démarrage en cas de coupure logique).
+  \item \textbf{Interface locale et alerte} : un mini-clavier matriciel pour le code PIN de secours, des LEDs bicolores (vert/rouge), un buzzer/sirène 12~V et, en option, un module GSM (type \emph{SIM800L}) pour l'alerte SMS.
+\end{itemize}
+
+\subsection{Faisabilité économique (estimation indicative d'un prototype)}
+
+Le tableau suivant présente une estimation indicative du coût matériel pour la réalisation d'un prototype fonctionnel sur le campus (hors frais de montage industriel).
+
+\begin{table}[H]
+\centering
+\caption{Estimation indicative du budget matériel d'un prototype étudiant}
+\begin{tabularx}{\linewidth}{X r}
+\toprule
+\textbf{Composant matériel} & \textbf{Coût indicatif (FCFA)} \\
+\midrule
+Microcontrôleur embarqué (type ESP32 / STM32) & 6\,000 -- 9\,000 \\
+Capteur d'empreintes digitales (type AS608 / R307) & 8\,000 -- 12\,000 \\
+Module relais 12~V + régulateur abaisseur 12~V $\rightarrow$ 5~V & 3\,500 -- 5\,000 \\
+Clavier PIN, LEDs, buzzer et câblage étanche & 4\,000 -- 6\,000 \\
+Module GSM + sirène antivol (option alerte SMS) & 8\,000 -- 12\,000 \\
+Boîtier de protection étanche et fixations & 3\,500 -- 5\,000 \\
+\midrule
+\textbf{Total estimé (prototype complet)} & \textbf{33\,000 -- 49\,000 FCFA} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ce coût reste très compétitif au regard de la valeur d'une moto étudiante (plusieurs centaines de milliers de FCFA), confirmant la pertinence économique d'un déploiement à l'échelle du campus.
+
+\subsection{Faisabilité opérationnelle et gestion des risques}
+
+Sur le plan opérationnel, l'authentification par empreinte digitale s'intègre naturellement au geste quotidien de démarrage, sans nécessiter d'objet supplémentaire à transporter. Les principaux risques identifiés et leurs mesures d'atténuation sont synthétisés ci-dessous.
+
+\begin{table}[H]
+\centering
+\caption{Matrice des risques techniques et mesures de mitigation}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{primary}}l X X}
+\toprule
+Risque identifié & Impact potentiel & Mesure d'atténuation intégrée \\
+\midrule
+Doigt mouillé, sale ou blessé & Faux rejet empêchant le propriétaire de démarrer. & Enregistrement de plusieurs doigts par utilisateur + mode secours par code PIN. \\
+\addlinespace
+Batterie moto faible & Impossibilité d'alimenter le microcontrôleur ou le capteur. & Mode veille profonde (\emph{deep sleep}) + alimentation de secours par supercondensateur ou mini-batterie tampon. \\
+\addlinespace
+Tentative de pontage électrique & Contournement physique du boîtier par un voleur. & Dissimulation du relais dans le faisceau interne et maintien par défaut en état ouvert (sécurité positive). \\
+\addlinespace
+Pluie et poussière & Dégradation prématurée du capteur biométrique. & Capteur muni d'un capot de protection et boîtier électronique étanche. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% ETAPE 4
+% =========================================================================
+\newpage
+\section{Étape 4 : Développement et modélisation UML du système}
+
+\subsection{Cohérence inter-diagrammes et liens de consultation}
+
+La modélisation du système suit la norme \textbf{UML~2} et garantit une traçabilité stricte entre les cinq vues : chaque acteur du diagramme de cas d'utilisation se retrouve dans les diagrammes de classes et de séquence, chaque méthode invoquée dans la séquence est déclarée dans le diagramme de classes, et chaque entité matérielle est encapsulée dans un pilote dédié au sein du diagramme de composants.
+
+\begin{table}[H]
+\centering
+\caption{Récapitulatif des cinq diagrammes UML et liens Lucidchart correspondants}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{primary}}c l X l}
+\toprule
+N° & Diagramme & Rôle dans la conception & Accès Lucidchart \\
+\midrule
+1 & Cas d'utilisation & Vue fonctionnelle (acteurs et services) & \href{https://lucid.app/lucidchart/f55f80df-cee0-4064-b098-a8996afc67cf/edit?viewport_loc=-1381\%2C-707\%2C5120\%2C2208\%2Cp1\&invitationId=inv_dcead334-cee3-4d9a-b21a-e75304795e70}{Ouvrir sur Lucid} \\
+2 & Classes & Vue statique (données, méthodes, relations) & \href{https://lucid.app/lucidchart/f55f80df-cee0-4064-b098-a8996afc67cf/edit?viewport_loc=-1282\%2C-626\%2C3840\%2C1656\%2Cl7.PuUgMo2rZ\&invitationId=inv_dcead334-cee3-4d9a-b21a-e75304795e70}{Ouvrir sur Lucid} \\
+3 & Activités & Vue comportementale (flux décisionnel) & \href{https://lucid.app/lucidchart/17205204-f60a-4935-ad47-bc5a67fd6ecd/edit?viewport_loc=-1375\%2C7\%2C4614\%2C1990\%2Cp2\&invitationId=inv_99ef4204-178d-41ca-8cf0-84ed582f846d}{Ouvrir sur Lucid} \\
+4 & Séquence & Vue dynamique (chronologie des appels) & \href{https://lucid.app/lucidchart/17205204-f60a-4935-ad47-bc5a67fd6ecd/edit?viewport_loc=-801\%2C-160\%2C4496\%2C1939\%2CtJ\string~PdZNHmcjz\&invitationId=inv_99ef4204-178d-41ca-8cf0-84ed582f846d}{Ouvrir sur Lucid} \\
+5 & Composants & Vue architecturale (modules et interfaces) & \href{https://lucid.app/lucidchart/2909d17b-942d-4ae4-8ea2-35d7306a2e1d/edit?viewport_loc=-193\%2C368\%2C2140\%2C923\%2Cp1\&invitationId=inv_fc1b0cb6-9e47-42b1-a5e6-b5aacf44f800}{Ouvrir sur Lucid} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- 4.2 Cas d'utilisation ---
+\subsection{Diagramme de cas d'utilisation}
+
+Le diagramme de cas d'utilisation (Figure~\ref{fig:uc}) délimite la frontière du système et formalise les interactions fonctionnelles avec les acteurs humains et matériels.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{diagramme_cas_utilisation.pdf}
+  \caption{Diagramme de cas d'utilisation du système de sécurisation biométrique de moto.}
+  \label{fig:uc}
+\end{figure}
+
+\textbf{Analyse des choix de modélisation :}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Héritage entre acteurs} : le \emph{Propriétaire} hérite de l'\emph{Utilisateur autorisé}. Il bénéficie donc automatiquement du cas \emph{Démarrer la moto}, tout en disposant en exclusivité des opérations de gestion (\emph{Enregistrer une empreinte}, \emph{Révoquer un accès}, \emph{Consulter l'historique des accès} et \emph{Désactiver l'alerte antivol}).
+  \item \textbf{Relations \texttt{«include»}} : les cas critiques (\emph{Démarrer la moto}, \emph{Enregistrer une empreinte}, \emph{Révoquer un accès}) incluent obligatoirement \emph{S'authentifier par biométrie} afin de garantir qu'aucune action sensible ne s'exécute sans contrôle d'identité.
+  \item \textbf{Relations \texttt{«extend»}} : \emph{S'authentifier par code PIN de secours} étend l'authentification biométrique uniquement en cas de défaillance du capteur ou de secours, tandis que \emph{Déclencher l'alerte antivol} l'étend dès que trois échecs consécutifs sont détectés.
+\end{itemize}
+
+% --- 4.3 Classes ---
+\newpage
+\subsection{Diagramme de classes}
+
+Le diagramme de classes (Figure~\ref{fig:class}) décrit la structure statique du système : entités métier, classe contrôleur centrale et classes matérielles périphériques.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{diagramme_classes.pdf}
+  \caption{Diagramme de classes du système de sécurisation biométrique de moto.}
+  \label{fig:class}
+\end{figure}
+
+\textbf{Justifications architecturales clés :}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Composition \texttt{Utilisateur} $\blacklozenge\!\!\text{---}$ \texttt{Empreinte} (\texttt{1} vers \texttt{1..*})} : un utilisateur enregistré possède au moins une empreinte ; la suppression de l'utilisateur entraîne la destruction automatique de ses gabarits (règle \textbf{RG-05}).
+  \item \textbf{Cardinalité \texttt{0..1} entre \texttt{Utilisateur} et \texttt{JournalAcces}} : une tentative d'intrusion réalisée par un inconnu ne correspond à aucun compte enregistré, mais doit impérativement être journalisée (règle \textbf{RG-04}).
+  \item \textbf{Composition vs Agrégation sur le contrôleur} : \texttt{SystemeAuthentification} est lié par composition forte (\texttt{1} à \texttt{1}) à \texttt{CapteurBiometrique} et \texttt{RelaisDemarrage}, mais par agrégation optionnelle (\texttt{0..1}) à \texttt{ModuleAlerte} afin de préserver la modularité matérielle.
+\end{itemize}
+
+% --- 4.4 Activités ---
+\newpage
+\subsection{Diagramme d'activités}
+
+Le diagramme d'activités (Figure~\ref{fig:act}) détaille le comportement dynamique du processus central de démarrage sécurisé en répartissant les responsabilités sur trois couloirs de nage (\emph{swimlanes}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\linewidth]{diagramme_activites.pdf}
+  \caption{Diagramme d'activités du processus de démarrage biométrique sécurisé.}
+  \label{fig:act}
+\end{figure}
+
+\textbf{Lecture du flux décisionnel :}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item Dès la mise sous contact, l'état du capteur biométrique est vérifié. S'il est opérationnel, l'utilisateur pose son doigt et le gabarit extrait est comparé aux modèles enregistrés ; en cas de panne, le système bascule vers la vérification du code PIN de secours.
+  \item Si l'authentification réussit, le compteur d'échecs est réinitialisé, l'accès est journalisé et le relais active l'allumage.
+  \item En cas d'échec, le compteur est incrémenté. Tant que \texttt{nbEchecs < 3}, une boucle autorise une nouvelle tentative ; dès \texttt{nbEchecs $\ge$ 3}, une barre de synchronisation (\emph{Fork/Join}) exécute en parallèle le maintien du blocage du relais et le déclenchement de l'alarme/SMS avant de terminer sur \emph{Accès refusé}.
+\end{itemize}
+
+% --- 4.5 Séquence ---
+\newpage
+\subsection{Diagramme de séquence}
+
+Le diagramme de séquence (Figure~\ref{fig:seq}) représente l'ordonnancement chronologique exact des messages échangés entre l'utilisateur autorisé et les instances des classes lors d'une tentative de démarrage.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{diagramme_sequence.pdf}
+  \caption{Diagramme de séquence du scénario de démarrage biométrique sécurisé.}
+  \label{fig:seq}
+\end{figure}
+
+\textbf{Points de rigueur UML :}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item Les messages numérotés de \texttt{1} à \texttt{4} illustrent la phase d'acquisition et de vérification synchrone entre \texttt{:CapteurBiometrique}, \texttt{:SystemeAuthentification} et \texttt{:Empreinte}.
+  \item Le fragment combiné \texttt{alt} sépare le cas nominal (\texttt{resultat == true} : remise à zéro du compteur, journalisation, activation du relais et signal vert) du cas d'échec (\texttt{resultat == false} : incrémentation du compteur et journalisation).
+  \item Le sous-fragment conditionnel \texttt{opt [nbEchecs $\ge$ 3]} isole la riposte antivol (\texttt{couperAllumage()}, \texttt{declencherAlarme()} et \texttt{envoyerSMS()}) avant le retour de refus vers l'utilisateur.
+\end{itemize}
+
+% --- 4.6 Composants ---
+\newpage
+\subsection{Diagramme de composants}
+
+Le diagramme de composants (Figure~\ref{fig:comp}) traduit la conception orientée objet en une architecture logicielle et matérielle modulaire organisée en quatre couches indépendantes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{diagramme_composants.pdf}
+  \caption{Diagramme de composants de l'architecture du système embarqué.}
+  \label{fig:comp}
+\end{figure}
+
+\textbf{Bénéfices de cette architecture en couches :}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Séparation des responsabilités} : l'\texttt{InterfaceEmbarquee} dialogue avec le sous-système firmware (\texttt{GestionnaireUtilisateurs}, \texttt{MoteurAuthentification}, \texttt{GestionnaireJournal}) uniquement via des interfaces bien définies (\texttt{IAdministration}, \texttt{IAuthentification}, \texttt{IConsultationJournal}).
+  \item \textbf{Persistance isolée} : \texttt{BaseStockageLocale} centralise l'accès chiffré à la mémoire Flash/EEPROM derrière l'interface \texttt{IStockageSecurise}.
+  \item \textbf{Faible couplage matériel} : chaque périphérique (\texttt{PiloteCapteurBiometrique}, \texttt{PiloteRelaisDemarrage}, \texttt{PiloteModuleAlerte}) est abstrait par son interface dédiée (\texttt{ICaptureBiometrique}, \texttt{ICommandeAllumage}, \texttt{IAlerteAntivol}), permettant de changer un composant matériel sans réécrire le cœur métier.
+\end{itemize}
+
+% =========================================================================
+% CONCLUSION
+% =========================================================================
+\section*{Conclusion générale et perspectives}
+\addcontentsline{toc}{section}{Conclusion générale et perspectives}
+
+Au terme de cette étude menée selon les bonnes pratiques du Génie Logiciel, nous avons conçu et formalisé un système cohérent de sécurisation des motos par démarrage biométrique répondant à l'appel de la présidente des étudiants. Le dégagement des mots-clés et la spécification rigoureuse des besoins ont permis d'aboutir à une solution réaliste, économiquement accessible pour des étudiants et techniquement résiliente grâce au mode secours par code PIN et à la riposte antivol automatisée.
+
+Les cinq diagrammes UML~2 modélisés — cas d'utilisation, classes, activités, séquence et composants — forment un dossier de conception directement exploitable pour la phase d'implémentation embarquée. En perspective, le dispositif pourra être enrichi par un module de géolocalisation GPS pour le suivi en temps réel en cas de vol par soulèvement, ainsi qu'une application mobile Bluetooth (BLE) permettant au propriétaire de gérer plus confortablement ses utilisateurs autorisés et de consulter l'historique d'accès depuis son smartphone.
+
+\end{document}
